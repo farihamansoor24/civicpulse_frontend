@@ -1,5 +1,6 @@
 import { Navigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import Footer from "./Footer";
 
 export default function ProtectedRoute({ children, allowedRole }) {
   const { user } = useAuth();
@@ -9,11 +10,15 @@ export default function ProtectedRoute({ children, allowedRole }) {
     return <Navigate to="/login" replace />;
   }
 
-  // 2. Check role & redirect to correct dashboard if mismatched
+  // 2. Check role & redirect to dashboard if mismatched
   if (allowedRole && user.role !== allowedRole) {
-    const redirectPath = "dashboard";
-    return <Navigate to={redirectPath} replace />;
+    return <Navigate to="/dashboard" replace />;
   }
 
-  return children;
+  return (
+    <div className="min-h-screen flex flex-col">
+      <div className="flex-1">{children}</div>
+      <Footer />
+    </div>
+  );
 }

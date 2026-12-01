@@ -7,6 +7,7 @@ import StatsBar from "../components/StatsBar";
 import FilterBar from "../components/FilterBar";
 import IssueBoard from "../components/IssueBoard";
 import IssueModal from "../components/IssueModal";
+import { useDashboardAnimations } from "../hooks/useGsapAnimations";
 
 export default function DashboardPage() {
   const { user } = useAuth();
@@ -17,6 +18,8 @@ export default function DashboardPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingIssue, setEditingIssue] = useState(null);
   const [loading, setLoading] = useState(true);
+
+  const containerRef = useDashboardAnimations([loading, selectedCategory, selectedSeverity]);
 
   const fetchIssues = async () => {
     try {
@@ -91,11 +94,11 @@ export default function DashboardPage() {
   });
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div ref={containerRef} className="min-h-screen bg-slate-50">
       <Navbar onOpenModal={handleOpenCreateModal} />
 
       <main className="max-w-7xl mx-auto px-6 py-6">
-        <div className="mb-2">
+        <div className="gsap-fade-up mb-2">
           <h1 className="text-xl font-bold text-slate-900">
             {user?.role === "admin" ? "Maintenance & Triage Dashboard" : "Resident Issue Dashboard"}
           </h1>
@@ -108,14 +111,16 @@ export default function DashboardPage() {
 
         <StatsBar issues={issues} />
 
-        <FilterBar
-          selectedCategory={selectedCategory}
-          setSelectedCategory={setSelectedCategory}
-          selectedSeverity={selectedSeverity}
-          setSelectedSeverity={setSelectedSeverity}
-          onSeed={handleSeed}
-          isAdmin={user?.role === "admin"}
-        />
+        <div className="gsap-fade-up">
+          <FilterBar
+            selectedCategory={selectedCategory}
+            setSelectedCategory={setSelectedCategory}
+            selectedSeverity={selectedSeverity}
+            setSelectedSeverity={setSelectedSeverity}
+            onSeed={handleSeed}
+            isAdmin={user?.role === "admin"}
+          />
+        </div>
 
         {loading ? (
           <p className="text-center text-slate-500 py-12">Loading dashboard...</p>

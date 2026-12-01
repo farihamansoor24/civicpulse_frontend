@@ -43,7 +43,7 @@ export default function FilterBar({
             {sev}
           </button>
         ))}
-
+{/* 
         {isAdmin && (
           <button
             onClick={onSeed}
@@ -51,7 +51,7 @@ export default function FilterBar({
           >
             + Load Demo Data
           </button>
-        )}
+        )} */}
       </div>
     </div>
   );
