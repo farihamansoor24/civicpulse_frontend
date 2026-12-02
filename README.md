@@ -1,17 +1,29 @@
-# React + Vite
+# CivicPulse — Civic Issue & Maintenance Board
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack web application built to help residents report neighborhood maintenance issues and enable maintenance administrators to triage, update, and resolve tickets efficiently.
 
-Currently, two official plugins are available:
+## Key Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+* **Role-Based Access & Workflows**
+  * **Citizens:** Submit neighborhood issues, upvote urgent reports, edit their own submissions, and manage their profile.
+  * **Maintenance Admins:** Review and update issue triage statuses, manage priority/resolution workflows, and remove spam or duplicate reports.
+* **Authentication & Account Flows**
+  * Login, Sign Up, Profile management (`/profile`), Forgot Password (`/forgot-password`), and Reset Password (`/reset-password` & `/reset-password/:token`).
+* **Interactive Dashboard & UI**
+  * Shared `/dashboard` view with issue board, category/severity filters, create/edit modal, dark-slate and amber visual styling, and GSAP entrance/card animations.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* **Frontend:** React.js, Vite, Tailwind CSS, GSAP, Axios, React Router
+* **Backend:** Node.js, Express.js (MVC architecture with ES Modules), Mongoose, MongoDB Atlas
 
-## Expanding the ESLint configuration
+## Demo & Test Credentials
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-# civicpulse_frontend
+
+
+| Role | Email | Password | Permissions |
+| :--- | :--- | :--- | :--- |
+| **Maintenance Admin** | `admin@civicpulse.com` | `admin123` | Update issue statuses, manage tickets, delete invalid/duplicate reports |
+| **Citizen** | fariha.mansoor24@gmail.com | 12345678 | Create issues, edit own issues, upvote issues, edit own profile |
+
+
