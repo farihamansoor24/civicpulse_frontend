@@ -6,6 +6,7 @@ import Signup from "./pages/Signup";
 import ProtectedRoute from "./components/ProtectedRoute";
 import ResetPassword from "./pages/ResetPassword";
 import EditProfile from "./pages/EditProfile";
+import ForgotPassword from "./pages/ForgotPassword";
 
 export default function App() {
   return (
@@ -30,6 +31,7 @@ export default function App() {
     </ProtectedRoute>
   }
 />
+<Route path="/forgot-password" element={<ForgotPassword />} />
 
 <Route path="/reset-password" element={<ResetPassword />} />
 <Route path="/reset-password/:token" element={<ResetPassword />} />

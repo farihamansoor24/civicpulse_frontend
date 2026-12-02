@@ -90,7 +90,7 @@ export default function Login() {
                   Password
                 </label>
                 <Link
-                  to="/reset-password"
+                  to="/forgot-password"
                   className="text-xs font-medium text-amber-600 hover:text-amber-700 hover:underline"
                 >
                   Forgot Password?
