@@ -1,35 +1,45 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
-export function useDashboardAnimations(deps = []) {
+export function useDashboardAnimations(isLoading, filterDeps = []) {
   const containerRef = useRef(null);
+  const initialPlayed = useRef(false);
 
+  // Header & Stats sirf 1 baar mount par animate hon
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // 1. Header & Stats staggered entrance
       gsap.fromTo(
         ".gsap-fade-up",
-        { y: 18, opacity: 0 },
+        { y: 16, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.55,
+          duration: 0.5,
           stagger: 0.08,
           ease: "power3.out",
           clearProps: "transform",
         }
       );
+      initialPlayed.current = true;
+    }, containerRef);
 
-      // 2. Issue cards staggered reveal
+    return () => ctx.revert();
+  }, []);
+
+  // Issue cards tab animate hon jab loading khatam ho ya filter badle
+  useEffect(() => {
+    if (isLoading) return;
+
+    const ctx = gsap.context(() => {
       gsap.fromTo(
         ".gsap-issue-card",
-        { y: 22, opacity: 0, scale: 0.98 },
+        { y: 18, opacity: 0, scale: 0.98 },
         {
           y: 0,
           opacity: 1,
           scale: 1,
-          duration: 0.5,
-          stagger: 0.06,
+          duration: 0.45,
+          stagger: 0.05,
           ease: "power2.out",
           clearProps: "transform",
         }
@@ -37,7 +47,7 @@ export function useDashboardAnimations(deps = []) {
     }, containerRef);
 
     return () => ctx.revert();
-  }, deps);
+  }, [isLoading, ...filterDeps]);
 
   return containerRef;
 }

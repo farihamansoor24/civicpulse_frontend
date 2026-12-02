@@ -15,7 +15,7 @@ export default function Navbar({ onOpenModal }) {
       gsap.fromTo(
         navRef.current,
         { y: -16, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }
+        { y: 0, opacity: 1, duration: 0.45, ease: "power2.out", clearProps: "transform" }
       );
     }, navRef);
 

@@ -19,8 +19,7 @@ export default function DashboardPage() {
   const [editingIssue, setEditingIssue] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  const containerRef = useDashboardAnimations([loading, selectedCategory, selectedSeverity]);
-
+const containerRef = useDashboardAnimations(loading, [selectedCategory, selectedSeverity]);
   const fetchIssues = async () => {
     try {
       const { data } = await api.get("/issues");
